@@ -16,7 +16,7 @@ It manages the **complete employee profile** and the **monthly salary process** 
 - **Experience** details
 - **Training** details
 
-### 📋 Employee Report (360° profile)
+### 📋 Employee Report
 - One page showing an employee's personal, education, experience and training info
 - Add / edit / remove education, experience and training directly from the report
 
