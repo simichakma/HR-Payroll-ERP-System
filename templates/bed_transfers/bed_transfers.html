@@ -1,0 +1,229 @@
+{% extends 'base.html' %}
+{% load static %}
+
+{% block title %}
+  Bed Transfer
+{% endblock %}
+
+{% block content %}
+  <div class="container-fluid py-4">
+    <div class="row g-4">
+
+      <!-- ==========================================
+           LEFT: FORM + SUMMARY
+      ========================================== -->
+      <div class="col-lg-5">
+
+        <!-- ========== BED TRANSFER FORM ========== -->
+        <div class="card shadow-sm">
+          <div class="card-header bg-primary text-white">
+            <h5 class="mb-0">Bed Transfer</h5>
+          </div>
+
+          <div class="card-body">
+            <form id="bedTransferForm">
+              {% csrf_token %}
+
+              <input type="hidden" id="transfer_id" name="transfer_id" />
+              <input type="hidden" id="booking_id" name="booking_id" />
+              <input type="hidden" id="user_id" name="user_id" />
+              <input type="hidden" id="from_category_id" name="from_category_id" />
+              <input type="hidden" id="from_bed" name="from_bed" />
+              <input type="hidden" id="to_category_id" name="to_category_id" />
+              <input type="hidden" id="to_bed" name="to_bed" />
+
+              <!-- SEARCH GUEST -->
+              <div class="mb-3 position-relative">
+                <label for="bedGuestSearch" class="form-label fw-bold">Search Guest <span class="text-danger">*</span></label>
+                <input type="text" id="bedGuestSearch" class="form-control" placeholder="Search Guest ID / Name / Phone" autocomplete="off" />
+
+                <div id="bedGuestSearchResult" class="table-responsive border bg-white shadow-sm mt-1" style="display:none; position:absolute; z-index:1050; width:100%; min-width:600px; max-height:280px; overflow:auto;">
+                  <table class="table table-bordered table-hover table-sm mb-0">
+                    <thead class="table-dark" style="position:sticky; top:0;">
+                      <tr>
+                        <th>Guest ID</th>
+                        <th>Name</th>
+                        <th>Phone</th>
+                        <th>Email</th>
+                        <th>Address</th>
+                        <th>Bed</th>
+                      </tr>
+                    </thead>
+                    <tbody id="bedGuestSearchBody"></tbody>
+                  </table>
+                </div>
+              </div>
+
+              <!-- SELECTED GUEST -->
+              <div class="row g-2 mb-3">
+                <div class="col-md-4">
+                  <label class="form-label fw-bold">Guest ID</label>
+                  <input type="text" id="guest_id_show" class="form-control form-control-sm" readonly />
+                </div>
+                <div class="col-md-4">
+                  <label class="form-label fw-bold">Guest Name</label>
+                  <input type="text" id="guest_name_show" class="form-control form-control-sm" readonly />
+                </div>
+                <div class="col-md-4">
+                  <label class="form-label fw-bold">Mobile</label>
+                  <input type="text" id="guest_mobile_show" class="form-control form-control-sm" readonly />
+                </div>
+              </div>
+
+              <!-- ADDRESS -->
+              <div class="row g-2 mb-3">
+                <div class="col-12">
+                  <label class="form-label fw-bold">Address</label>
+                  <input type="text" id="guest_address_show" class="form-control form-control-sm" readonly />
+                </div>
+              </div>
+
+              <div class="row g-2 mb-3">
+                <div class="col-md-6">
+                  <label class="form-label fw-bold">From Category</label>
+                  <input type="text" id="from_category_name" class="form-control form-control-sm" readonly />
+                </div>
+                <div class="col-md-6">
+                  <label class="form-label fw-bold">From Bed</label>
+                  <input type="text" id="from_bed_no" class="form-control form-control-sm" readonly />
+                </div>
+              </div>
+
+              <div class="row g-2 mb-3">
+                <div class="col-md-6">
+                  <label class="form-label fw-bold">To Category <span class="text-danger">*</span></label>
+                  <input type="text" id="to_category_name" class="form-control form-control-sm" placeholder="Select" readonly />
+                </div>
+                <div class="col-md-6">
+                  <label class="form-label fw-bold">To Bed <span class="text-danger">*</span></label>
+                  <input type="text" id="to_bed_no" class="form-control form-control-sm" readonly />
+                </div>
+              </div>
+
+              <!-- DATE + STATUS -->
+              <div class="row g-2 mb-3">
+                <div class="col-md-7">
+                  <label for="transfer_date" class="form-label fw-bold">Transfer Date &amp; Time</label>
+                  <input type="datetime-local" id="transfer_date" name="transfer_date" class="form-control form-control-sm" />
+                </div>
+                <div class="col-md-5">
+                  <label for="status" class="form-label fw-bold">Status</label>
+                  <select id="status" name="status" class="form-select form-select-sm">
+                    <option value="1">Active</option>
+                    <option value="0">Inactive</option>
+                  </select>
+                </div>
+              </div>
+
+              <!-- BUTTONS -->
+              <div class="d-flex gap-2">
+                <button type="button" id="saveBtn" class="btn btn-primary px-4">Transfer</button>
+                <button type="button" id="clearBtn" class="btn btn-secondary px-4">Clear</button>
+              </div>
+            </form>
+          </div>
+        </div>
+
+      </div>
+
+      <!-- ==========================================
+           RIGHT: BED LIST
+      ========================================== -->
+      <div class="col-lg-7">
+        <div class="card shadow-sm">
+          <div class="card-header bg-success text-white d-flex justify-content-between align-items-center">
+            <h5 class="mb-0">Bed List (Grouped by Category)</h5>
+            <small>Vacant bed e Select chapo</small>
+          </div>
+
+          <div class="card-body">
+
+            <!-- ========== SUMMARY + FILTER (ek line e) ========== -->
+            <div class="d-flex flex-wrap align-items-center gap-2 mb-3 pb-3 border-bottom">
+              <span class="badge bg-light text-dark border px-2 py-1" style="font-size:12px;">Total: <b id="sumTotal">0</b></span>
+              <span class="badge bg-success-subtle text-success border border-success-subtle px-2 py-1" style="font-size:12px;">Vacant: <b id="sumVacant">0</b></span>
+              <span class="badge bg-danger-subtle text-danger border border-danger-subtle px-2 py-1" style="font-size:12px;">Occupied: <b id="sumOccupied">0</b></span>
+
+              <div class="d-flex gap-3 ms-auto">
+                <div class="form-check mb-0 small">
+                  <input class="form-check-input" type="radio" name="bedFilter" id="fAll" value="all">
+                  <label class="form-check-label" for="fAll">All</label>
+                </div>
+                <div class="form-check mb-0 small">
+                  <input class="form-check-input" type="radio" name="bedFilter" id="fVacant" value="vacant" checked>
+                  <label class="form-check-label" for="fVacant">Vacant</label>
+                </div>
+                <div class="form-check mb-0 small">
+                  <input class="form-check-input" type="radio" name="bedFilter" id="fOccupied" value="occupied">
+                  <label class="form-check-label" for="fOccupied">Occupied</label>
+                </div>
+              </div>
+            </div>
+
+            <div class="table-responsive" style="max-height: 720px; overflow-y: auto;">
+              <table class="table table-bordered table-striped table-hover table-sm align-middle">
+                <thead class="table-light" style="position: sticky; top: 0; z-index: 2;">
+                  <tr>
+                    <th style="width:50px;">SL</th>
+                    <th>Category</th>
+                    <th style="width:90px;">Bed No</th>
+                    <th style="width:110px;">Occupancy</th>
+                    <th style="width:90px;" class="text-center">Action</th>
+                  </tr>
+                </thead>
+                <tbody id="bedStatusBody">
+                  <tr>
+                    <td colspan="5" class="text-center">Loading...</td>
+                  </tr>
+                </tbody>
+              </table>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <!-- ==========================================
+           BOTTOM: BED TRANSFER LIST
+      ========================================== -->
+      <div class="col-12">
+        <div class="card shadow-sm">
+          <div class="card-header bg-dark text-white d-flex justify-content-between align-items-center">
+            <h5 class="mb-0">Bed Transfer List</h5>
+          </div>
+
+          <div class="card-body">
+            <div class="table-responsive" style="max-height: 500px; overflow-y: auto;">
+              <table class="table table-bordered table-striped table-hover table-sm">
+                <thead class="table-dark" style="position: sticky; top: 0; z-index: 2;">
+                  <tr>
+                    <th>#</th>
+                    <th>Guest ID</th>
+                    <th>Guest Name</th>
+                    <th>From</th>
+                    <th>To</th>
+                    <th>Transfer Date</th>
+                    <th>By</th>
+                    <th>Status</th>
+                    <th class="text-center">Action</th>
+                  </tr>
+                </thead>
+                <tbody id="bedTransferBody">
+                  <tr>
+                    <td colspan="9" class="text-center">Loading...</td>
+                  </tr>
+                </tbody>
+              </table>
+            </div>
+          </div>
+        </div>
+      </div>
+
+    </div>
+  </div>
+{% endblock %}
+
+{% block extra_js %}
+  <script src="{% static 'js/save_csrftoken.js' %}"></script>
+  <script src="{% static 'js/bed_transfers/load_bed_transfers.js' %}?v=12"></script>
+  <script src="{% static 'js/bed_transfers/bed_transfer_guest_search.js' %}?v=9"></script>
+{% endblock %}

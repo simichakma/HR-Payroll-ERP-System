@@ -1,0 +1,318 @@
+{% extends "base.html" %}
+{% load static %}
+
+{% block title %}Consolidated Report{% endblock %}
+
+{% block extra_css %}
+<style>
+    .main-container:has(.consolidated-report-page) .content {
+        min-width: 0;
+    }
+
+    .consolidated-report-page {
+        width: 100%;
+        max-width: 100%;
+        min-width: 0;
+    }
+
+    .consolidated-report-page .card {
+        width: 100%;
+        max-width: 100%;
+    }
+
+    .consolidated-report-page .card-body {
+        min-width: 0;
+    }
+
+    /* Table scroll */
+    .consolidated-report-page .table-responsive {
+        width: 100%;
+        overflow-x: auto;
+    }
+
+    .consolidated-report-page .report-table {
+        min-width: 2100px;
+        table-layout: fixed;
+        font-size: .75rem;
+    }
+
+    .consolidated-report-page .report-table th,
+    .consolidated-report-page .report-table td {
+        padding: 6px 5px !important;
+        line-height: 1.15;
+        vertical-align: middle;
+        overflow-wrap: anywhere;
+    }
+
+    .consolidated-report-page .report-table th:nth-child(1) { width: 45px; }
+    .consolidated-report-page .report-table th:nth-child(2) { width: 90px; }
+    .consolidated-report-page .report-table th:nth-child(3) { width: 145px; }
+    .consolidated-report-page .report-table th:nth-child(4) { width: 145px; }
+
+    .consolidated-report-page .report-table td.num {
+        text-align: right;
+        white-space: nowrap;
+    }
+</style>
+{% endblock %}
+
+
+{% block content %}
+<div class="container-fluid mt-4 consolidated-report-page">
+    <div class="card shadow" style="min-height:85vh;">
+
+        <div class="card-header bg-primary text-white">
+            <h5 class="mb-0">Consolidated Report</h5>
+        </div>
+
+        <div class="card-body">
+
+            <form method="get" class="mb-4">
+
+                <!-- ==========================================
+                     TRANSACTION INFORMATION
+                ========================================== -->
+                <div class="card mb-3 shadow-sm">
+                    <div class="card-header bg-secondary text-white py-2 px-3 d-flex justify-content-between align-items-center">
+                        <h6 class="mb-0">Transaction Information</h6>
+                        <button type="button" id="toggleProductComboBtn" class="btn btn-light btn-sm py-0 px-3">Hide</button>
+                    </div>
+
+                    <div class="card-body p-3" id="productComboSettings">
+
+                        <!-- FIRST ROW -->
+                        <div class="row g-3 mb-3">
+                            <div class="col-xl col-lg-4 col-md-6">
+                                <label for="transactionmainheads" class="form-label fw-bold mb-1">Transaction Main Head</label>
+                                <select id="transactionmainheads" name="transactionmainheads" class="form-select"></select>
+                            </div>
+
+                            <div class="col-xl col-lg-4 col-md-6">
+                                <label for="transaction_method" class="form-label fw-bold mb-1">Transaction Method</label>
+                                <select id="transaction_method" name="transaction_method" class="form-select"></select>
+                            </div>
+
+                            <div class="col-xl col-lg-4 col-md-6">
+                                <label for="tran_group" class="form-label fw-bold mb-1">Transaction Group</label>
+                                <select id="tran_group" name="tran_group" class="form-select"></select>
+                            </div>
+
+                            <div class="col-xl col-lg-6 col-md-6">
+                                <label for="transaction_category" class="form-label fw-bold mb-1">Transaction Category</label>
+                                <select id="transaction_category" name="transaction_category" class="form-select"></select>
+                            </div>
+
+                            <div class="col-xl col-lg-6 col-md-6">
+                                <label for="transaction_head" class="form-label fw-bold mb-1">Transaction Head</label>
+                                <select id="transaction_head" name="transaction_head" class="form-select"></select>
+                            </div>
+                        </div>
+
+                        <!-- SECOND ROW -->
+                        <div class="row g-3">
+                            <div class="col-lg-3 col-md-6">
+                                <label for="transaction_with_method" class="form-label fw-bold mb-1">Transaction With Method</label>
+                                <select id="transaction_with_method" name="transaction_with_method" class="form-select"></select>
+                            </div>
+
+                            <div class="col-lg-3 col-md-6">
+                                <label for="transaction_with" class="form-label fw-bold mb-1">Transaction With Group</label>
+                                <select id="transaction_with" name="transaction_with" class="form-select"></select>
+                            </div>
+
+                            <div class="col-lg-6 col-md-12">
+                                <label for="transaction_with_user" class="form-label fw-bold mb-1">Transaction With User</label>
+                                <select id="transaction_with_user" name="transaction_with_user" class="form-select"></select>
+                            </div>
+                        </div>
+
+                    </div>
+                </div>
+
+                <!-- ==========================================
+                     DATE + BUTTONS
+                ========================================== -->
+                <div class="row g-3 align-items-end">
+                    <div class="col-lg-3 col-md-6">
+                        <label class="form-label fw-bold mb-1">Start Date</label>
+                        <input type="date" name="start_date" class="form-control" value="{{ start_date }}">
+                    </div>
+
+                    <div class="col-lg-3 col-md-6">
+                        <label class="form-label fw-bold mb-1">End Date</label>
+                        <input type="date" name="end_date" class="form-control" value="{{ end_date }}">
+                    </div>
+
+                    <div class="col-lg-2 col-md-6 d-grid">
+                        <button type="submit" class="btn btn-primary">Filter</button>
+                    </div>
+
+                    <div class="col-lg-2 col-md-12 d-grid">
+                        <button type="submit" class="btn btn-dark"
+                                formaction="{% url 'consolidated_report_pdf' %}"
+                                formtarget="_blank">
+                            Print / PDF
+                        </button>
+                    </div>
+                </div>
+
+            </form>
+
+
+            <!-- ==========================================
+                 BALANCE
+            ========================================== -->
+            <div class="row g-3 mb-4">
+                <div class="col-md-6">
+                    <div class="border rounded p-3 bg-light">
+                        <strong>Opening Balance:</strong> {{ opening_balance|floatformat:2 }}
+                    </div>
+                </div>
+
+                <div class="col-md-6">
+                    <div class="border rounded p-3 bg-light">
+                        <strong>Closing Balance:</strong> {{ closing_balance|floatformat:2 }}
+                    </div>
+                </div>
+            </div>
+
+
+            <!-- ==========================================
+                 REPORT TABLE
+            ========================================== -->
+            <div class="table-responsive">
+                <table class="table table-bordered table-sm align-middle report-table">
+                    <thead class="table-light">
+                        <tr>
+                            <th>SL</th>
+                            <th>Tran ID</th>
+                            <th>Invoice Ref</th>
+                            <th>Date</th>
+                            <th>Main Head</th>
+                            <th>Transaction With</th>
+                            <th>Tran User</th>
+                            <th>User Name</th>
+                            <th>Doctor</th>
+                            <th>SR</th>
+                            <th>Patient</th>
+                            <th>Transaction By</th>
+                            <th>Method</th>
+                            <th>Bill</th>
+                            <th>Discount</th>
+                            <th>Net</th>
+                            <th>Receive</th>
+                            <th>Payment</th>
+                            <th>Due Col</th>
+                            <th>Due Disc</th>
+                            <th>Due</th>
+                        </tr>
+                    </thead>
+
+                    <tbody>
+                        {% for row in rows %}
+                        <tr>
+                            <td>{{ forloop.counter }}</td>
+                            <td>{{ row.tran_id }}</td>
+                            <td>{{ row.invoice_ref }}</td>
+                            <td>{{ row.tran_date|date:'Y-m-d H:i:s' }}</td>
+                            <td>{{ row.main_head_name }}</td>
+                            <td>{{ row.tran_with_name }}</td>
+                            <td>{{ row.tran_user }}</td>
+                            <td>{{ row.user_name }}</td>
+                            <td>{{ row.doctor_name }}</td>
+                            <td>{{ row.sr_name }}</td>
+                            <td>{{ row.patient_name }}</td>
+                            <td>{{ row.tran_by }}</td>
+                            <td>{{ row.tran_method }}</td>
+                            <td class="num">{{ row.bill_amount|floatformat:2 }}</td>
+                            <td class="num">{{ row.discount|floatformat:2 }}</td>
+                            <td class="num">{{ row.net_amount|floatformat:2 }}</td>
+                            <td class="num">{{ row.receive|floatformat:2 }}</td>
+                            <td class="num">{{ row.payment|floatformat:2 }}</td>
+                            <td class="num">{{ row.due_col|floatformat:2 }}</td>
+                            <td class="num">{{ row.due_disc|floatformat:2 }}</td>
+                            <td class="num">{{ row.due|floatformat:2 }}</td>
+                        </tr>
+                        {% empty %}
+                        <tr>
+                            <td colspan="21" class="text-center">No transactions found</td>
+                        </tr>
+                        {% endfor %}
+                    </tbody>
+
+                    <tfoot>
+                        <tr class="table-secondary fw-bold">
+                            <td colspan="13" class="text-end">Total</td>
+                            <td class="num">{{ totals.bill_amount|floatformat:2 }}</td>
+                            <td class="num">{{ totals.discount|floatformat:2 }}</td>
+                            <td class="num">{{ totals.net_amount|floatformat:2 }}</td>
+                            <td class="num">{{ totals.receive|floatformat:2 }}</td>
+                            <td class="num">{{ totals.payment|floatformat:2 }}</td>
+                            <td class="num">{{ totals.due_col|floatformat:2 }}</td>
+                            <td class="num">{{ totals.due_disc|floatformat:2 }}</td>
+                            <td class="num">{{ totals.due|floatformat:2 }}</td>
+                        </tr>
+                    </tfoot>
+                </table>
+            </div>
+
+        </div>
+    </div>
+</div>
+{% endblock %}
+
+
+{% block extra_js %}
+<script>
+    window.APP_URLS = {
+        TRAN_MAIN_HEAD_URL: "{% url 'get_transaction_main_heads_combo' %}",
+        TRAN_WITH_METHOD_URL: "/combo_load/transaction-with-method-combo/",
+        TRAN_WITH_URL: "/combo_load/transaction-with-combo/",
+        TRAN_USERS_URL: "/combo_load/transaction-with-user-combo/"
+    };
+</script>
+
+<script src="{% static 'js/combo_load/transaction_main_heads_combo.js' %}"></script>
+<script src="{% static 'js/combo_load/transaction_method_combo.js' %}"></script>
+<script src="{% static 'js/combo_load/transaction_group_combo.js' %}"></script>
+<script src="{% static 'js/combo_load/transaction_category_combo.js' %}"></script>
+<script src="{% static 'js/combo_load/transaction_head_combo.js' %}"></script>
+<script src="{% static 'js/combo_load/transaction_with_method_combo.js' %}"></script>
+<script src="{% static 'js/combo_load/transaction_with_combo.js' %}"></script>
+<script src="{% static 'js/combo_load/transaction_with_user_combo.js' %}"></script>
+
+<script>
+    $(document).ready(function () {
+
+        // Filter er por je value select chilo
+        let sel = {
+            main_head:   "{{ selected.main_head|default:'' }}",
+            tran_method: "{{ selected.tran_method|default:'' }}",
+            tran_group:  "{{ selected.tran_group|default:'' }}",
+            tran_with:   "{{ selected.tran_with|default:'' }}",
+            with_user:   "{{ selected.with_user|default:'' }}"
+        };
+
+        // Main Head -> Method -> Group
+        loadTransactionMainHeadsCombo(sel.main_head || null, function () {
+            loadTransactionMethodsCombo(sel.tran_method || null, function () {
+                loadTransactionGroupCombo(sel.tran_group || null, function () {});
+            });
+        });
+
+        // With Method -> With Group -> With User
+        loadTransactionWithMethodsCombo(null, function () {
+            loadTransactionWithCombo(sel.tran_with || null, function () {
+                loadTransactionWithUserCombo(sel.with_user || null, function () {});
+            });
+        });
+
+        // Show / Hide Transaction Information
+        $("#toggleProductComboBtn").on("click", function () {
+            $("#productComboSettings").toggleClass("d-none");
+            $(this).text($("#productComboSettings").hasClass("d-none") ? "Show" : "Hide");
+        });
+
+    });
+</script>
+{% endblock %}

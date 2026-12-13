@@ -18,6 +18,8 @@
             <th>Name</th>
             <th>Email</th>
             <th>Phone</th>
+            <th>Company</th> 
+            <th>Location</th> 
             <th>Image</th>
             <th>Action</th>
         </tr>
@@ -27,12 +29,14 @@
         <tr data-id="{{ sa.id }}">
             <td>{{ forloop.counter }}</td>
             <td class="sa-user-id">{{ sa.user_id }}</td>
-            <td class="sa-name">{{ sa.user_name }}</td>
-            <td class="sa-email">{{ sa.user_email }}</td>
-            <td class="sa-phone">{{ sa.user_phone }}</td>
+            <td class="sa-name">{{ sa.name }}</td> 
+            <td class="sa-email">{{ sa.email }}</td> 
+            <td class="sa-phone">{{ sa.phone }}</td> 
+            <td class="sa-company" data-company-id="{{ sa.company_id }}">{{ sa.company_name|default:"-" }}</td> 
+            <td class="sa-location" data-location-id="{{ sa.location_id }}">{{ sa.location_name|default:"-" }}</td> 
             <td class="sa-image">
-                {% if sa.image %}
-                    <img src="{{ sa.image }}" style="height:40px;">
+                {% if sa.logo_url %} 
+                    <img src="{{ sa.logo_url }}" style="height:40px;"> 
                 {% else %}
                     <span>No Image</span>
                 {% endif %}
@@ -67,6 +71,26 @@
         <label for="addPhone" class="form-label">Phone *</label>
         <input id="addPhone" class="form-control" placeholder="Enter phone">
       </div>
+
+      <div class="mb-2"> 
+        <label for="addCompany" class="form-label">Company *</label> 
+        <select id="addCompany" class="form-select"> 
+          <option value="">Select Company</option> 
+          {% for company in companies %} 
+            <option value="{{ company.company_id }}">{{ company.company_name }}</option> 
+          {% endfor %} 
+        </select> 
+      </div> 
+
+      <div class="mb-2"> 
+        <label for="addLocation" class="form-label">Location *</label> 
+        <select id="addLocation" class="form-select"> 
+          <option value="">Select Location</option> 
+          {% for location in locations %} 
+            <option value="{{ location.id }}">{{ location.division }} - {{ location.district }} - {{ location.upazila }}</option> 
+          {% endfor %} 
+        </select> 
+      </div> 
 
       <div class="mb-2">
         <label for="addPassword" class="form-label">Password *</label>
@@ -110,6 +134,26 @@
         <label for="editPhone" class="form-label">Phone *</label>
         <input id="editPhone" class="form-control">
       </div>
+
+      <div class="mb-2"> 
+        <label for="editCompany" class="form-label">Company *</label> 
+        <select id="editCompany" class="form-select"> 
+          <option value="">Select Company</option> 
+          {% for company in companies %} 
+            <option value="{{ company.company_id }}">{{ company.company_name }}</option> 
+          {% endfor %} 
+        </select> 
+      </div> 
+
+      <div class="mb-2"> 
+        <label for="editLocation" class="form-label">Location *</label> 
+        <select id="editLocation" class="form-select"> 
+          <option value="">Select Location</option> 
+          {% for location in locations %} 
+            <option value="{{ location.id }}">{{ location.division }} - {{ location.district }} - {{ location.upazila }}</option> 
+          {% endfor %} 
+        </select> 
+      </div> 
 
       <div class="mb-2">
         <label for="editPassword" class="form-label">Password</label>

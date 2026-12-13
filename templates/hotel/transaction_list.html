@@ -1,0 +1,1063 @@
+{% extends "base.html" %}
+{% load static %}
+
+{% block title %}Hotel Payment List{% endblock %}
+
+{% block content %}
+
+
+<!-- =========================================================
+     HOTEL PAYMENT LIST PAGE
+========================================================= -->
+
+<div class="container-fluid hotel-payment-page">
+
+    <div class="card shadow hotel-payment-card"
+         style="min-height: 85vh;">
+
+        <!-- ==========================================
+             HEADER
+        ========================================== -->
+
+        <div class="card-header hotel-payment-header d-flex justify-content-between align-items-center">
+
+            <h5 class="mb-0">
+                Hotel Payment List
+            </h5>
+
+            <div>
+
+                <a href="{% url 'add_hotel_payment_page' %}?page_id=8000000001"
+                   class="btn btn-info text-white fw-bold"
+                   id="access_add_hotel_payment_page">
+
+                    + Add Payment - 8000000001
+
+                </a>
+                <a href="{% url 'add_hotel_payment_page' %}?page_id=8002"
+                   class="btn btn-info text-white fw-bold"
+                   id="access_add_hotel_payment_page_8002">
+
+                    + Add Payment - 8002
+
+                </a>
+
+            </div>
+
+        </div>
+
+
+        <div class="card-body">
+
+            <!-- ==========================================
+                 TRANSACTION FILTER SECTION
+            ========================================== -->
+
+            <div class="hotel-section-card hotel-filter-section">
+
+                <div class="hotel-section-body">
+
+                    <!-- FIRST ROW -->
+
+                    <div class="row g-3 mb-3">
+
+                        <!-- TRANSACTION MAIN HEAD -->
+
+                        <div class="col-xl col-lg-4 col-md-6">
+
+                            <label for="transactionmainheads">
+                                Transaction Main Head
+                            </label>
+
+                            <select id="transactionmainheads"
+                                    name="transactionmainheads"
+                                    class="form-select">
+
+                                <option value="">
+                                    Select Main Head
+                                </option>
+
+                            </select>
+
+                        </div>
+
+
+                        <!-- TRANSACTION METHOD -->
+
+                        <div class="col-xl col-lg-4 col-md-6">
+
+                            <label for="transaction_method">
+                                Transaction Method
+                            </label>
+
+                            <select id="transaction_method"
+                                    name="transaction_method"
+                                    class="form-select">
+                            </select>
+
+                        </div>
+
+
+                        <!-- TRANSACTION GROUP -->
+
+                        <div class="col-xl col-lg-4 col-md-6">
+
+                            <label for="tran_group">
+                                Transaction Group
+                            </label>
+
+                            <select id="tran_group"
+                                    name="tran_group"
+                                    class="form-select">
+                            </select>
+
+                        </div>
+
+
+                        <!-- TRANSACTION CATEGORY -->
+
+                        <div class="col-xl col-lg-6 col-md-6">
+
+                            <label for="transaction_category">
+                                Transaction Category
+                            </label>
+
+                            <select id="transaction_category"
+                                    name="transaction_category"
+                                    class="form-select">
+                            </select>
+
+                        </div>
+
+
+                        <!-- TRANSACTION HEAD -->
+
+                        <div class="col-xl col-lg-6 col-md-6">
+
+                            <label for="transaction_head">
+                                Transaction Head
+                            </label>
+
+                            <select id="transaction_head"
+                                    name="transaction_head"
+                                    class="form-select">
+                            </select>
+
+                        </div>
+
+                    </div>
+
+
+                    <!-- SECOND ROW -->
+
+                    <div class="row g-3">
+
+                        <!-- TRANSACTION WITH METHOD -->
+
+                        <div class="col-lg-3 col-md-6">
+
+                            <label for="transaction_with_method">
+                                Transaction With Method
+                            </label>
+
+                            <select id="transaction_with_method"
+                                    name="transaction_with_method"
+                                    class="form-select">
+                            </select>
+
+                        </div>
+
+
+                        <!-- TRANSACTION WITH GROUP -->
+
+                        <div class="col-lg-3 col-md-6">
+
+                            <label for="transaction_with">
+                                Transaction With Group
+                            </label>
+
+                            <select id="transaction_with"
+                                    name="transaction_with"
+                                    class="form-select">
+
+                                <option value="">
+                                    Select With
+                                </option>
+
+                            </select>
+
+                        </div>
+
+
+                        <!-- TRANSACTION WITH USER -->
+
+                        <div class="col-lg-6 col-md-12">
+
+                            <label for="transaction_with_user">
+                                Transaction With User
+                            </label>
+
+                            <select id="transaction_with_user"
+                                    name="transaction_with_user"
+                                    class="form-select">
+
+                                <option value="">
+                                    Select Supplier
+                                </option>
+
+                            </select>
+
+                        </div>
+
+                    </div>
+
+                </div>
+
+            </div>
+
+
+            <!-- ==========================================
+                 SEARCH TRANSACTION HEAD NAME
+            ========================================== -->
+
+            <div class="hotel-section-card">
+
+                <div class="hotel-section-title">
+                    Search Transaction Head Name
+                </div>
+
+                <div class="hotel-section-body">
+
+                    <!-- SEARCH INPUT -->
+
+                    <div class="row mb-3">
+
+                        <div class="col-lg-6 col-md-8 col-12">
+
+                            <input type="text"
+                                   id="search_with_user"
+                                   name="search_with_user"
+                                   class="form-control"
+                                   placeholder="Enter full name"
+                                   autocomplete="off">
+
+                            <span class="text-danger small name_error"></span>
+
+                        </div>
+
+                    </div>
+
+
+                    <!-- ==========================================
+                         GUEST SEARCH TABLE
+                    ========================================== -->
+
+                    <div class="table-responsive hotel-guest-table-container"
+                         id="tableContainerRight">
+
+                        <table class="table table-bordered table-striped table-hover table-sm hotel-guest-table"
+                               id="staffTableRight">
+
+                            <thead class="table-dark">
+
+                                <tr>
+                                    <th>#</th>
+                                    <th>User-ID</th>
+                                    <th>Name</th>
+                                    <th>Gender</th>
+                                    <th>Phone</th>
+                                    <th>Address</th>
+                                    <th>Email</th>
+                                    <th>Action</th>
+                                </tr>
+
+                            </thead>
+
+                            <tbody id="tableSearchWithUser">
+
+                                <!-- Guest Search AJAX Data -->
+
+                            </tbody>
+
+                        </table>
+
+                    </div>
+
+                </div>
+
+            </div>
+
+
+            <!-- ==========================================
+                 GUEST INFORMATION
+            ========================================== -->
+
+            <div class="hotel-section-card">
+
+                <div class="hotel-section-body">
+
+                    <div class="row g-3 hotel-guest-info">
+
+                        <!-- GUEST ID -->
+
+                        <div class="col-lg-4 col-md-4 col-12">
+
+                            <label for="guest_id" class="form-label">
+                                Guest ID
+                                <span class="text-danger">*</span>
+                            </label>
+
+                            <input type="text"
+                                   class="form-control"
+                                   id="guest_id"
+                                   name="guest_id"
+                                   required>
+
+                        </div>
+
+
+                        <!-- GUEST NAME -->
+
+                        <div class="col-lg-4 col-md-4 col-12">
+
+                            <label for="guest_name" class="form-label">
+                                Guest Name
+                                <span class="text-danger">*</span>
+                            </label>
+
+                            <input type="text"
+                                   class="form-control"
+                                   id="guest_name"
+                                   name="guest_name"
+                                   required>
+
+                        </div>
+
+
+                        <!-- MOBILE -->
+
+                        <div class="col-lg-4 col-md-4 col-12">
+
+                            <label for="mobile" class="form-label">
+                                Mobile
+                                <span class="text-danger">*</span>
+                            </label>
+
+                            <input type="text"
+                                   class="form-control"
+                                   id="mobile"
+                                   name="mobile"
+                                   required>
+
+                        </div>
+
+                    </div>
+
+                </div>
+
+            </div>
+
+
+            <!-- ==========================================
+                 GUEST TRANSACTION HISTORY
+            ========================================== -->
+
+            <div class="hotel-section-card">
+
+                <div class="hotel-section-title">
+                    Guest Transaction History
+                </div>
+
+                <div class="hotel-section-body">
+
+                    <div class="table-responsive hotel-history-container"
+                         id="transactionWithUserScroll-2">
+
+                        <table class="table table-bordered table-striped table-hover table-sm hotel-history-table"
+                               id="transactionHistoryTable">
+
+                            <thead class="table-light">
+
+                                <tr>
+                                    <th>SL</th>
+                                    <th>Tran ID</th>
+                                    <th>Tran Date</th>
+                                    <th>Tran With ID</th>
+                                    <th>Tran With Name</th>
+                                    <th>Tran User ID</th>
+                                    <th>Tran User Name</th>
+                                    <th>Tran Head ID</th>
+                                    <th>Tran Head Name</th>
+                                    <th class="text-end">Qty Received</th>
+                                    <th class="text-end">Qty Issued</th>
+                                    <th class="text-end">Qty Return</th>
+                                    <th class="text-end">CP</th>
+                                    <th class="text-end">MRP</th>
+                                    <th class="text-end">Total Amount</th>
+                                    <th class="text-center">Discount</th>
+                                    <th class="text-center">Advance</th>
+                                    <th class="text-center">Due Discount</th>
+                                    <th class="text-center">Due Collection</th>
+                                    <th class="text-center">Due</th>
+                                    <th class="text-center">Action</th>
+                                </tr>
+
+                            </thead>
+
+                            <tbody id="guestTransactionHistoryBody">
+
+                                <!-- Transaction History AJAX Data -->
+
+                            </tbody>
+
+                        </table>
+
+                    </div>
+
+                </div>
+
+            </div>
+
+
+            <!-- ==========================================
+                 HOTEL PAYMENT FILTER
+            ========================================== -->
+
+            <div class="hotel-section-card">
+
+                
+                <div class="hotel-section-body">
+
+                    <form id="hotelFilterForm" method="get">
+
+                        <div class="row g-3 align-items-end">
+
+                            <!-- STATUS -->
+
+                            <div class="col-lg-2 col-md-4">
+
+                                <label for="status" class="form-label">
+                                    Status
+                                </label>
+
+                                <select name="status"
+                                        id="status"
+                                        class="form-select">
+
+                                    <option value="">
+                                        Status
+                                    </option>
+
+                                    <option value="1"
+                                        {% if status_filter == '1' %}selected{% endif %}>
+                                        Verified
+                                    </option>
+
+                                    <option value="0"
+                                        {% if status_filter == '0' %}selected{% endif %}>
+                                        Non Verified
+                                    </option>
+
+                                </select>
+
+                            </div>
+
+
+                            <!-- START DATE -->
+
+                            <div class="col">
+                                <label class="form-label">Start Date</label>
+                                <input type="date" id="start_date" name="start_date" class="form-control"
+                                    value="{% now 'Y-m-d' %}">
+                            </div>
+
+                            <div class="col">
+                                <label class="form-label">End Date</label>
+                                <input type="date" id="end_date" name="end_date" class="form-control"
+                                    value="{% now 'Y-m-d' %}">
+                            </div>
+
+                            <!-- PER PAGE -->
+
+                            <div class="col-lg-2 col-md-4">
+
+                                <label for="perPage" class="form-label">
+                                    Per Page
+                                </label>
+
+                                <select id="perPage"
+                                        name="per_page"
+                                        class="form-select">
+
+                                    {% for n in per_page_options %}
+
+                                    <option value="{{ n }}"
+                                        {% if per_page == n %}selected{% endif %}>
+                                        {{ n }}
+                                    </option>
+
+                                    {% empty %}
+
+                                    <option value="50">50</option>
+                                    <option value="100">100</option>
+                                    <option value="200">200</option>
+
+                                    {% endfor %}
+
+                                </select>
+
+                            </div>
+
+
+                            <!-- SEARCH -->
+
+                            <div class="col-lg-3 col-md-6">
+
+                                <label for="supplierSearch" class="form-label">
+                                    Search Payment
+                                </label>
+
+                                <input type="text"
+                                       id="supplierSearch"
+                                       name="q"
+                                       class="form-control"
+                                       placeholder="Search payment"
+                                       value="{{ q|default:'' }}">
+
+                            </div>
+
+
+                            <!-- FILTER BUTTON -->
+
+                            <div class="col-lg-1 col-md-2 d-grid">
+
+                                <button type="submit"
+                                        class="btn btn-primary"
+                                        id="filterBtn">
+
+                                    Filter
+
+                                </button>
+
+                            </div>
+
+                        </div>
+
+                    </form>
+
+                </div>
+
+            </div>
+
+
+            <!-- ==========================================
+                 PAYMENT LIST
+            ========================================== -->
+
+            <div class="hotel-section-card">
+
+                <div class="hotel-section-title bg-success text-white text-center">
+                    Payment List
+                </div>
+
+                <div class="table-responsive hotel-payment-table-container">
+
+                    <table class="table table-bordered table-striped table-hover table-sm hotel-payment-table">
+
+                        <thead class="table-light">
+
+                            <tr>
+                                <th>SL</th>
+                                <th>Tran ID</th>
+                                <th>Invoice Ref</th>
+                                <th>Date</th>
+                                <th>Supplier</th>
+                                <th>Guest</th>
+                                <th>SR</th>
+                                <th>Transaction By</th>
+                                <th class="text-end">Bill</th>
+                                <th class="text-end">Discount</th>
+                                <th class="text-end">Net</th>
+                                <th class="text-end">Advance</th>
+                                <th class="text-end">Due Col</th>
+                                <th class="text-end">Due Disc</th>
+                                <th class="text-end">Due</th>
+                                <th class="text-center">Action</th>
+                            </tr>
+
+                        </thead>
+
+                        <tbody id="paymentListTableBody">
+
+                            <!-- Payment List AJAX Data -->
+
+                        </tbody>
+
+                    </table>
+
+                </div>
+
+
+                <!-- ==========================================
+                     TOTAL / PAYMENT / ACTION
+                ========================================== -->
+
+                <div class="hotel-payment-summary">
+
+                    <div class="row g-3 align-items-end">
+
+                        <!-- TOTAL DUE -->
+
+                        <div class="col-lg-3 col-md-6">
+
+                            <label for="total_due">
+                                Total Due
+                            </label>
+
+                            <input type="text"
+                                   id="total_due"
+                                   class="form-control"
+                                   readonly>
+
+                        </div>
+
+
+                        <!-- PAYMENT -->
+
+                        <div class="col-lg-3 col-md-6">
+
+                            <label for="fifo_payment">
+                                Payment
+                            </label>
+
+                            <input type="number"
+                                   id="fifo_payment"
+                                   class="form-control">
+
+                        </div>
+
+
+                        <!-- PROCEED -->
+
+                        <div class="col-lg-2 col-md-4">
+
+                            <button type="button"
+                                    class="btn btn-primary w-100"
+                                    id="fifo_pay_btn">
+
+                                Proceed
+
+                            </button>
+
+                        </div>
+
+
+                        <!-- SAVE / PRINT -->
+
+                        <div class="col-lg-4 col-md-8">
+
+                            <div class="d-flex flex-wrap gap-2 justify-content-lg-end">
+
+                                <button type="button"
+                                        id="saveAllBtn"
+                                        class="btn btn-primary px-4">
+
+                                    Save
+
+                                </button>
+
+                                <button type="button"
+                                        id="printReportBtn"
+                                        class="btn btn-dark px-3">
+
+                                    Print / Download PDF
+
+                                </button>
+
+                            </div>
+
+                        </div>
+
+                    </div>
+
+                </div>
+
+            </div>
+
+        </div>
+
+    </div>
+
+</div>
+
+
+<!-- =========================================================
+     HOTEL TRANSACTION PREVIEW MODAL
+========================================================= -->
+
+<div class="modal fade"
+     id="transactionPreviewModal"
+     tabindex="-1"
+     aria-labelledby="hotelPreviewModalLabel"
+     aria-hidden="true">
+
+    <div class="modal-dialog modal-lg modal-dialog-centered modal-dialog-scrollable">
+
+        <div class="modal-content">
+
+            <!-- HEADER -->
+
+            <div class="modal-header">
+
+                <h5 class="modal-title" id="hotelPreviewModalLabel">
+                    Hotel Transaction Preview
+                </h5>
+
+                <button type="button"
+                        class="btn-close"
+                        data-bs-dismiss="modal"
+                        aria-label="Close">
+                </button>
+
+            </div>
+
+
+            <!-- BODY -->
+
+            <div class="modal-body bg-light p-4">
+
+                <div class="invoice-sheet compact-invoice">
+
+                    <!-- COMPANY -->
+
+                    <div class="invoice-heading">
+
+                        <div class="brand-name">
+                            Team Solutions Bangladesh
+                        </div>
+
+                        <div class="brand-address">
+                            9th floor, 252/2/Kha, Nabinbagh,
+                            West Meradia, Khilgaon, Dhaka.
+                        </div>
+
+                        <div class="brand-phone">
+                            Phone: 01700000000
+                        </div>
+
+
+                        <!-- BARCODES -->
+
+                        <div class="invoice-barcode-row">
+
+                            <div class="invoice-barcode-block">
+
+                                <span class="barcode-label">
+                                    Invoice Barcode
+                                </span>
+
+                                <span id="previewInvoiceNoBarcode"
+                                      class="invoice-barcode-slot">
+                                    -
+                                </span>
+
+                            </div>
+
+                            <div class="invoice-barcode-block">
+
+                                <span class="barcode-label">
+                                    Guest Barcode
+                                </span>
+
+                                <span id="previewGuestIdBarcode"
+                                      class="invoice-barcode-slot">
+                                    -
+                                </span>
+
+                            </div>
+
+                        </div>
+
+                    </div>
+
+
+                    <!-- GUEST / INVOICE INFORMATION -->
+
+                    <div class="invoice-info">
+
+                        <!-- ROW 1 -->
+
+                        <div class="info-row">
+
+                            <div>
+                                <strong>Invoice No</strong>
+                                <span>:</span>
+                                <em id="previewInvoiceNoText">-</em>
+                            </div>
+
+                            <div>
+                                <strong>Invoice Date</strong>
+                                <span>:</span>
+                                <em id="previewTranDate">-</em>
+                            </div>
+
+                        </div>
+
+
+                        <!-- ROW 2 -->
+
+                        <div class="info-row">
+
+                            <div>
+                                <strong>Guest</strong>
+                                <span>:</span>
+                                <em id="previewGuestName">-</em>
+                            </div>
+
+                            <div>
+                                <strong>Contact</strong>
+                                <span>:</span>
+                                <em id="previewGuestPhone">-</em>
+                            </div>
+
+                        </div>
+
+
+                        <!-- ROW 3 -->
+
+                        <div class="info-row">
+
+                            <div>
+                                <strong>Guest ID</strong>
+                                <span>:</span>
+                                <em id="previewGuestId">-</em>
+                            </div>
+
+                            <div>
+                                <strong>SR</strong>
+                                <span>:</span>
+                                <em id="previewSrName">-</em>
+                            </div>
+
+                        </div>
+
+
+                        <!-- ROW 4 -->
+
+                        <div class="info-row">
+
+                            <div>
+                                <strong>Address</strong>
+                                <span>:</span>
+                                <em id="previewGuestAddress">-</em>
+                            </div>
+
+                            <div></div>
+
+                        </div>
+
+                    </div>
+
+
+                    <!-- PRODUCT TABLE -->
+
+                    <div class="invoice-products">
+
+                        <table>
+
+                            <thead>
+
+                                <tr>
+                                    <th class="sl">SL</th>
+                                    <th class="pid">Product ID</th>
+                                    <th>Service / Product Description</th>
+                                    <th class="qty">Qty</th>
+                                    <th class="money-col">MRP</th>
+                                    <th class="money-col">Total</th>
+                                </tr>
+
+                            </thead>
+
+                            <tbody id="previewTransactionRows">
+
+                                <tr>
+                                    <td colspan="6" class="text-center">
+                                        No transaction details found
+                                    </td>
+                                </tr>
+
+                            </tbody>
+
+                        </table>
+
+                    </div>
+
+
+                    <!-- REMARKS -->
+
+                    <div class="invoice-remarks">
+
+                        <strong>Remarks :</strong>
+                        Hotel Payment Transaction
+
+                    </div>
+
+
+                    <!-- BOTTOM -->
+
+                    <div class="invoice-bottom">
+
+                        <!-- LEFT -->
+
+                        <div class="invoice-bottom-left">
+
+                            <div class="thank-you-line">
+                                Thank you
+                                <span id="previewBottomGuestName">-</span>
+                            </div>
+
+                            <div class="payment-status-box"
+                                 id="previewPaymentStatusBox">
+                                -
+                            </div>
+
+                        </div>
+
+
+                        <!-- PAYMENT SUMMARY -->
+
+                        <div class="invoice-summary">
+
+                            <div>
+                                <span>Invoice Amount</span>
+                                <i>:</i>
+                                <strong id="previewInvoiceAmount">0.00</strong>
+                            </div>
+
+                            <div>
+                                <span>Discount</span>
+                                <i>:</i>
+                                <strong id="previewDiscount">0.00</strong>
+                            </div>
+
+                            <div class="summary-net">
+                                <span>Net Amount</span>
+                                <i>:</i>
+                                <strong id="previewNetAmount">0.00</strong>
+                            </div>
+
+                            <div>
+                                <span>Advance</span>
+                                <i>:</i>
+                                <strong id="previewAdvance">0.00</strong>
+                            </div>
+
+                            <div>
+                                <span>Due Collection</span>
+                                <i>:</i>
+                                <strong id="previewDueCollection">0.00</strong>
+                            </div>
+
+                            <div>
+                                <span>Due Discount</span>
+                                <i>:</i>
+                                <strong id="previewDueDiscount">0.00</strong>
+                            </div>
+
+                            <div class="summary-balance">
+                                <span>Balance</span>
+                                <i>:</i>
+                                <strong id="previewBalance">0.00</strong>
+                            </div>
+
+                        </div>
+
+                    </div>
+
+                </div>
+
+            </div>
+
+
+            <!-- FOOTER -->
+
+            <div class="modal-footer">
+
+                <button type="button"
+                        class="btn btn-secondary"
+                        data-bs-dismiss="modal">
+
+                    Close
+
+                </button>
+
+                <button type="button"
+                        id="openPrintableInvoiceBtn"
+                        class="btn btn-primary">
+
+                    <i class="fas fa-print me-1"></i>
+
+                    Print / Download
+
+                </button>
+
+            </div>
+
+        </div>
+
+    </div>
+
+</div>
+
+{% endblock %}
+
+
+{% block extra_js %}
+
+<script>
+
+    window.APP_URLS = {
+
+        PAYMENT_LIST_URL: "{% url 'hotel_payment_list_load' %}",
+        PAYMENT_PREVIEW_URL: "/hotel/payment/preview/",          // + id + "/"
+        PAYMENT_FORM_BASE_URL: "{% url 'add_hotel_payment_page' %}",
+        FIFO_PAYMENT_URL: "{% url 'process_hotel_fifo_payment' %}",
+        GUEST_HISTORY_URL: "{% url 'hotel_guest_transaction_history' %}",
+
+        TRAN_MAIN_HEAD_URL: "{% url 'get_transaction_main_heads_combo' %}",
+        TRAN_WITH_METHOD_URL: "/combo_load/transaction-with-method-combo/",
+        TRAN_WITH_URL: "/combo_load/transaction-with-combo/",
+        TRAN_USERS_URL: "/combo_load/transaction-with-user-combo/",
+
+        HOTEL_SR_FILTER_URL: "{% url 'hotel_filter_sr_combo' %}",
+        HOTEL_GUEST_FILTER_URL: "{% url 'hotel_filter_guest_combo' %}",
+        HOTEL_TRAN_BY_FILTER_URL: "{% url 'hotel_filter_tran_by_combo' %}"
+    };
+
+</script>
+
+
+<!--    ==========================================
+     COMBO LOAD
+  ==========================================    -->
+
+  <script src="{% static 'js/payroll/get_page_init_add_payment.js' %}"></script>
+  <script src="{% static 'js/combo_load/transaction_main_heads_combo.js' %}"></script>
+  <script src="{% static 'js/combo_load/transaction_method_combo.js' %}"></script>
+  <script src="{% static 'js/combo_load/transaction_group_combo.js' %}"></script>
+  <script src="{% static 'js/combo_load/transaction_category_combo.js' %}"></script>
+  <script src="{% static 'js/combo_load/transaction_head_combo.js' %}"></script>
+  <script src="{% static 'js/combo_load/transaction_with_method_combo.js' %}"></script>
+  <script src="{% static 'js/combo_load/transaction_with_combo.js' %}"></script>
+  <script src="{% static 'js/combo_load/transaction_with_user_combo.js' %}"></script>
+  <script src="{% static 'js/hotel/get_page_init_add_payment.js' %}"></script>
+<!-- ==========================================
+     HOTEL JAVASCRIPT
+========================================== -->
+
+<script src="{% static 'js/hotel/payment_list.js' %}"></script>
+
+<script src="{% static 'js/hotel/search_with_user.js' %}"></script>
+<script src="{% static 'js/hotel/product_load.js' %}"></script>
+
+{% endblock %}

@@ -10,12 +10,11 @@ $(document).ready(function() {
         let name = $("#addName").val().trim();
         let email = $("#addEmail").val().trim();
         let phone = $("#addPhone").val().trim();
-        let password = $("#addPassword").val();
+        let companyId = $("#addCompany").val(); //        let locationId = $("#addLocation").val(); //        let password = $("#addPassword").val();
         let confirmPassword = $("#addConfirmPassword").val();
         let image = $("#addImage")[0].files[0];
 
-        if (!name || !email || !phone || !password || !confirmPassword) {
-            alert("All fields are required");
+        if (!name || !email || !phone || !companyId || !locationId || !password || !confirmPassword) { //            alert("All fields are required");
             return;
         }
 
@@ -28,7 +27,7 @@ $(document).ready(function() {
         formData.append("name", name);
         formData.append("email", email);
         formData.append("phone", phone);
-        formData.append("password", password);
+        formData.append("company_id", companyId); //        formData.append("location_id", locationId); //        formData.append("password", password);
         formData.append("confirm_password", confirmPassword);
         if (image) formData.append("logo", image);
         formData.append("csrfmiddlewaretoken", csrfToken());
@@ -49,6 +48,8 @@ $(document).ready(function() {
                             <td class="sa-name">${res.name}</td>
                             <td class="sa-email">${res.email}</td>
                             <td class="sa-phone">${res.phone}</td>
+                            <td class="sa-company" data-company-id="${res.company_id || ""}">${res.company_name || "-"}</td>
+                            <td class="sa-location" data-location-id="${res.location_id || ""}">${res.location_name || "-"}</td>
                             <td class="sa-image">${imgTag}</td>
                             <td>
                                 <button class="btn btn-sm btn-info edit-btn" data-bs-toggle="modal" data-bs-target="#editModal">Edit</button>
@@ -58,7 +59,7 @@ $(document).ready(function() {
                     `);
                     $("#addModal").modal('hide');
                     $("#addName, #addEmail, #addPhone, #addPassword, #addConfirmPassword").val("");
-                    $("#addImage").val(null);
+                    $("#addCompany, #addLocation").val(""); //                    $("#addImage").val(null);
                 } else {
                     alert(res.message || "Failed to create super admin");
                 }
@@ -77,12 +78,12 @@ $(document).ready(function() {
         let name = row.find(".sa-name").text();
         let email = row.find(".sa-email").text();
         let phone = row.find(".sa-phone").text();
-
+        let companyId = row.find(".sa-company").data("company-id") || ""; //        let locationId = row.find(".sa-location").data("location-id") || ""; //
         $("#editId").val(id);
         $("#editName").val(name);
         $("#editEmail").val(email);
         $("#editPhone").val(phone);
-        $("#editPassword, #editConfirmPassword").val("");
+        $("#editCompany").val(companyId); //        $("#editLocation").val(locationId); //        $("#editPassword, #editConfirmPassword").val("");
         $("#editImage").val(null);
     });
 
@@ -92,13 +93,11 @@ $(document).ready(function() {
         let name = $("#editName").val().trim();
         let email = $("#editEmail").val().trim();
         let phone = $("#editPhone").val().trim();
-        let password = $("#editPassword").val();
+        let companyId = $("#editCompany").val(); //        let locationId = $("#editLocation").val(); //        let password = $("#editPassword").val();
         let confirmPassword = $("#editConfirmPassword").val();
         let image = $("#editImage")[0].files[0];
 
-        if (!name || !email || !phone) {
-            alert("Name, Email, and Phone are required");
-            return;
+        if (!name || !email || !phone || !companyId || !locationId) { //            alert("Name, Email, Phone, Company, and Location are required"); //            return;
         }
 
         if (password && password !== confirmPassword) {
@@ -110,7 +109,7 @@ $(document).ready(function() {
         formData.append("name", name);
         formData.append("email", email);
         formData.append("phone", phone);
-        if (password) formData.append("password", password);
+        formData.append("company_id", companyId); //        formData.append("location_id", locationId); //        if (password) formData.append("password", password);
         if (confirmPassword) formData.append("confirm_password", confirmPassword);
         if (image) formData.append("logo", image);
         formData.append("csrfmiddlewaretoken", csrfToken());
@@ -127,7 +126,7 @@ $(document).ready(function() {
                     row.find(".sa-name").text(res.name);
                     row.find(".sa-email").text(res.email);
                     row.find(".sa-phone").text(res.phone);
-                    row.find(".sa-image").html(res.logo_url ? `<img src="${res.logo_url}" style="height:40px;">` : "No Image");
+                    row.find(".sa-company").text(res.company_name || "-").attr("data-company-id", res.company_id || "").data("company-id", res.company_id || ""); //                    row.find(".sa-location").text(res.location_name || "-").attr("data-location-id", res.location_id || "").data("location-id", res.location_id || ""); //                    row.find(".sa-image").html(res.logo_url ? `<img src="${res.logo_url}" style="height:40px;">` : "No Image");
                     $("#editModal").modal('hide');
                 } else {
                     alert(res.message || "Update failed");

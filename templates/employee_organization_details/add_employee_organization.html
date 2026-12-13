@@ -1,0 +1,310 @@
+{% extends 'base.html' %}
+{% load static %}
+{% block title %}
+  Employee Organization Details
+{% endblock %}
+{% block content %}
+  <div class="container-fluid py-3">
+
+    <div class="d-flex align-items-center justify-content-between mb-3">
+      <h3 class="mb-0">Employee Organization Details</h3>
+      <span class="badge bg-primary">HR &amp; Payroll</span>
+    </div>
+
+    <div class="row g-3">
+
+      <!-- ==========================================
+           LEFT: FORM
+      ========================================== -->
+      <div class="col-lg-4">
+        <div class="card shadow-sm h-100">
+          <div class="card-header bg-primary text-white fw-bold">Add Organization Details</div>
+
+          <div class="card-body">
+            <form id="addForm">
+              {% csrf_token %}
+
+              <input type="hidden" id="org_id" name="org_id" />
+
+               <div class="row g-3">
+                <!-- NEW SEARCH EXISTING EMPLOYEE ========================== -->
+                <div class="col-12 org-employee-search-wrapper">
+                  <label for="employeeSearch" class="form-label">
+                    Employee <span class="text-danger">*</span>
+                  </label>
+
+                  <!-- SELECTED EMPLOYEE ID (save e jabe) -->
+                  <div class="d-flex gap-1">
+                    <input type="text" name="emp_id" id="emp_id" class="form-control" style="width: 140px;" placeholder="ID" />
+                    <input
+                      type="text"
+                      id="employeeSearch"
+                      class="form-control"
+                      placeholder="Search Employee ID / Name / Phone"
+                      autocomplete="off"
+                    />
+                  </div>
+
+                  <div
+                    id="employeeSearchResult"
+                    class="table-responsive mt-1 org-employee-search-result"
+                    style="display: none; max-height: 300px; overflow-y: auto"
+                  >
+                    <table class="table table-bordered table-sm mb-0">
+                      <thead class="table-light">
+                        <tr>
+                          <th>Employee ID</th>
+                          <th>Name</th>
+                          <th>Phone</th>
+                          <th>Address</th>
+                        </tr>
+                      </thead>
+
+                      <tbody id="employeeSearchBody"></tbody>
+                    </table>
+                  </div>
+                </div>
+                <!-- END OF SEARCH EXISTING EMPLOYEE ======================= -->
+
+
+                <div class="col-12">
+                  <label for="joining_date" class="form-label">Joining Date <span class="text-danger">*</span></label>
+                  <input type="date" id="joining_date" name="joining_date" class="form-control" />
+                </div>
+
+                <div class="col-12">
+                  <label for="joining_location" class="form-label">Division <span class="text-danger">*</span></label>
+                  <select id="joining_location" name="joining_location" class="form-select">
+                    <option value="">Select Division</option>
+                  </select>
+                </div>
+
+                <div class="col-12">
+                  <label for="dept_id" class="form-label">Department <span class="text-danger">*</span></label>
+                  <select id="dept_id" name="department" class="form-select">
+                    <option value="">Select Department</option>
+                  </select>
+                </div>
+
+                <div class="col-12">
+                  <label for="designation" class="form-label">Designation <span class="text-danger">*</span></label>
+                  <select id="designation" name="designation" class="form-select">
+                    <option value="">Select Designation</option>
+                  </select>
+                </div>
+
+                <div class="col-12">
+                  <label for="orgStatus" class="form-label">Status</label>
+                  <select id="orgStatus" name="status" class="form-select">
+                    <option value="1">Active</option>
+                    <option value="0">Inactive</option>
+                  </select>
+                </div>
+              </div>
+
+              <div class="mt-3 d-flex gap-2">
+                <button type="submit" class="btn btn-primary" id="saveBtn">Save</button>
+                <button type="button" class="btn btn-secondary" id="cancelBtn">Cancel</button>
+              </div>
+            </form>
+          </div>
+        </div>
+      </div>
+
+      <!-- ==========================================
+           RIGHT: TRANSACTION INFORMATION + LIST
+      ========================================== -->
+      <div class="col-lg-8">
+
+        <!-- =====================================================
+             TRANSACTION SETTINGS
+        ====================================================== -->
+        <div class="card mb-3 shadow-sm">
+          <div class="card-header bg-secondary text-white py-2 px-3 d-flex justify-content-between align-items-center">
+            <h6 class="mb-0">Transaction Information</h6>
+
+            <button type="button" id="toggleProductComboBtn" class="btn btn-light btn-sm py-0 px-3">
+              Hide
+            </button>
+          </div>
+
+          <div class="card-body p-3" id="productComboSettings">
+
+            <!-- FIRST ROW -->
+            <div class="row g-2 mb-2">
+
+              <!-- Account Main Heads -->
+              <div class="col-lg col-md-4">
+                <label for="transactionmainheads" class="form-label fw-bold mb-1">Account Main Heads</label>
+                <select id="transactionmainheads" name="transactionmainheads" class="form-control form-control-sm"></select>
+              </div>
+
+              <!-- Transaction Method -->
+              <div class="col-lg col-md-4">
+                <label for="transaction_method" class="form-label fw-bold mb-1">Transaction Method</label>
+                <select id="transaction_method" name="transaction_method" class="form-control form-control-sm"></select>
+              </div>
+
+              <!-- Transaction Group -->
+              <div class="col-lg col-md-4">
+                <label for="tran_group" class="form-label fw-bold mb-1">Transaction Group</label>
+                <select id="tran_group" name="tran_group" class="form-control form-control-sm"></select>
+              </div>
+
+              <!-- Transaction Category -->
+              <div class="col-lg col-md-6">
+                <label for="transaction_category" class="form-label fw-bold mb-1">Transaction Category</label>
+                <select id="transaction_category" name="transaction_category" class="form-control form-control-sm"></select>
+              </div>
+
+              <!-- Transaction Head -->
+              <div class="col-lg col-md-6">
+                <label for="transaction_head" class="form-label fw-bold mb-1">Transaction Head</label>
+                <select id="transaction_head" name="transaction_head" class="form-control form-control-sm"></select>
+              </div>
+
+            </div>
+
+            <!-- SECOND ROW -->
+            <div class="row g-2">
+
+              <!-- Transaction With Method -->
+              <div class="col-lg-3 col-md-6">
+                <label for="transaction_with_method" class="form-label fw-bold mb-1">Transaction With Method</label>
+                <select id="transaction_with_method" name="transaction_with_method" class="form-control form-control-sm"></select>
+              </div>
+
+              <!-- Transaction With Group -->
+              <div class="col-lg-3 col-md-6">
+                <label for="transaction_with" class="form-label fw-bold mb-1">Transaction With Group</label>
+                <select id="transaction_with" name="transaction_with" class="form-control form-control-sm"></select>
+              </div>
+
+              <!-- Transaction With User -->
+              <div class="col-lg-6 col-md-12">
+                <label for="transaction_with_user" class="form-label fw-bold mb-1">Transaction With User</label>
+                <select id="transaction_with_user" name="transaction_with_user" class="form-control form-control-sm transaction-with-user"></select>
+              </div>
+
+            </div>
+          </div>
+        </div>
+
+        <!-- =====================================================
+             ORGANIZATION DETAILS LIST
+        ====================================================== -->
+        <div class="card shadow-sm">
+          <div class="card-header fw-bold">Organization Details List</div>
+
+          <div class="table-responsive">
+            <table class="table table-striped table-hover mb-0">
+              <thead>
+                <tr>
+                  <th>SL</th>
+                  <th>Employee</th>
+                  <th>Joining Date</th>
+                  <th>Location ID</th>
+                  <th>Department ID</th>
+                  <th>Designation ID</th>
+                  <th>Status</th>
+                  <th>Action</th>
+                </tr>
+              </thead>
+              <tbody id="organizationTableBody">
+                <tr>
+                  <td colspan="8" class="text-center">Loading...</td>
+                </tr>
+              </tbody>
+            </table>
+          </div>
+        </div>
+      </div>
+
+    </div>
+  </div>
+{% endblock %}
+
+{% block extra_js %}
+  <script src="{% static 'js/save_csrftoken.js' %}"></script>
+  <script src="{% static 'js/employee_departments/department_combo.js' %}"></script>
+  <script src="{% static 'js/employee_designations/designation_combo.js' %}"></script>
+  <script src="{% static 'js/employee_personal_details/load_employee_combo.js' %}"></script>
+  <script src="{% static 'js/employee_organization_details/load_organization.js' %}"></script>
+  <script src="{% static 'js/employee_organization_details/location_combo.js' %}"></script>  
+  <script src="{% static 'js/payroll/employee_list_combo.js' %}"></script>
+
+
+  <script>
+    window.APP_URLS = {
+        TRAN_MAIN_HEAD_URL: "{% url 'get_transaction_main_heads_combo' %}",
+        TRAN_WITH_METHOD_URL: "/combo_load/transaction-with-method-combo/",
+        TRAN_WITH_URL: "/combo_load/transaction-with-combo/",
+        TRAN_USERS_URL: "/combo_load/transaction-with-user-combo/",
+    };
+</script>
+
+
+<!-- ==========================================
+     COMBO LOAD
+========================================== -->
+
+<script src="{% static 'js/payroll/get_page_init_add_payment.js' %}"></script>
+<script src="{% static 'js/combo_load/transaction_main_heads_combo.js' %}"></script>
+<script src="{% static 'js/combo_load/transaction_method_combo.js' %}"></script>
+<script src="{% static 'js/combo_load/transaction_group_combo.js' %}"></script>
+<script src="{% static 'js/combo_load/transaction_head_combo.js' %}"></script>
+<script src="{% static 'js/combo_load/transaction_with_method_combo.js' %}"></script>
+<script src="{% static 'js/combo_load/transaction_with_combo.js' %}"></script>
+<script src="{% static 'js/combo_load/transaction_with_user_combo.js' %}"></script>
+<script src="{% static 'js/combo_load/transaction_category_combo.js' %}"></script>
+
+
+<script>
+  $(document).ready(function () {
+
+    // ==========================================
+    // TEXT DEKHE OPTION SELECT + FIXED (bodlano jabe na)
+    // ==========================================
+    function fixOption(selectId, text) {
+      $("#" + selectId + " option").each(function () {
+        if ($(this).text().trim().toLowerCase().includes(text.toLowerCase())) {
+          $("#" + selectId).val($(this).val());
+          return false;
+        }
+      });
+      $("#" + selectId).prop("disabled", true);
+    }
+
+
+    // ==========================================
+    // TRANSACTION COMBO
+    // ==========================================
+    loadTransactionMainHeadsCombo(null, function () {
+
+      // fixOption("transactionmainheads", "Payroll");   // chaile fixed
+
+      loadTransactionMethodsCombo(null, function () {
+        loadTransactionGroupCombo(null, function () {});
+      });
+    });
+
+    loadTransactionWithMethodsCombo(null, function () {
+      loadTransactionWithCombo(null, function () {
+        loadTransactionWithUserCombo(null, function () {});
+      });
+    });
+
+
+    // ==========================================
+    // SHOW / HIDE TRANSACTION INFORMATION
+    // ==========================================
+    $("#toggleProductComboBtn").on("click", function () {
+      $("#productComboSettings").toggleClass("d-none");
+      $(this).text($("#productComboSettings").hasClass("d-none") ? "Show" : "Hide");
+    });
+
+  });
+</script>
+
+   
+{% endblock %}

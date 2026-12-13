@@ -1,0 +1,201 @@
+{% extends 'base.html' %}
+{% load static %}
+
+{% block title %}Transaction Category{% endblock %}
+
+{% block content %}
+<div class="container py-4">
+  <div class="row">
+
+    
+    <div class="mb-3">
+        <label for="search_category_main" class="form-label fw-semibold">
+            Search Category Name (Press Enter)
+        </label>
+
+        <input type="text"
+            id="search_category_main"
+            class="form-control"
+            placeholder="Search category...">
+    </div>
+
+
+
+
+    <!-- Left: Add/Update Transaction Category Form -->
+    <div class="col-md-5">
+      <div class="card shadow-sm p-4">
+        <h2 class="mb-4">Transaction Category</h2>
+        <form id="addCategoryForm" method="POST">
+          {% csrf_token %}
+          
+          <!-- Hidden Input for Object/Category ID update cycle -->
+          {% comment %} 
+            <input type="hidden" id="category_id" name="category_id">             
+          {% endcomment %}
+
+          <input id="category_id"> 
+          
+          <!-- Transaction Main Heads -->
+          <div class="mb-3">
+            <label class="form-label fw-semibold">Transaction Main Head</label>
+            <select id="transactionmainheads" name="transactionmainheads" class="form-control" required>
+              <option value="">Select Main Head</option>
+            </select>
+          </div>
+
+          <div class="col-md-4">
+              <label class="fw-semibold">Transaction Method</label>
+              <select id="transaction_method" name="transaction_method" class="form-control">
+               
+              </select>
+          </div>
+
+          <!-- Transaction Group -->
+          <div class="mb-3">
+            <label class="form-label fw-semibold">Transaction Group</label>
+            <select id="tran_group" name="tran_group" class="form-control" required>
+              <option value="">Select Group</option>
+            </select>
+          </div>              
+
+          <!-- Category Entry Input Box -->
+          <div class="mb-3">
+              <label for="category_name" class="form-label fw-semibold">Category Name</label>
+              <input type="text" 
+                     class="form-control" 
+                     id="category_name" 
+                     name="category_name" 
+                     placeholder="Enter category name" 
+                     required>
+              <span class="text-danger small category_error"></span>
+          </div>
+
+          <!-- Status Field -->
+          <div class="mb-3" style="display:none;">
+            <label class="form-label fw-semibold">Status</label>
+            <select name="status" class="form-select">
+              <option value="Active" selected>Active</option>
+              <option value="Inactive">Inactive</option>
+            </select>
+          </div>
+
+          <!-- Action Buttons -->
+          <div class="d-flex justify-content-start mt-4">
+            <button type="submit" id="saveBtn" class="btn btn-primary me-2 px-4">
+              💾 Save Category
+            </button>
+            <button id="cancelBtn" class="btn btn-primary me-2 px-4">
+            Cancel
+            </button>            
+            <button type="button" class="btn btn-secondary px-4" onclick="history.back()">
+              ⬅️ Back
+            </button>
+          </div>
+
+        </form>
+      </div>
+    </div>
+
+
+
+  </div>
+</div>  
+
+
+<!-- ADD MODAL -->
+<!-- Category Search Modal -->
+<div class="modal fade" id="addModal" tabindex="-1"
+     aria-labelledby="addModalLabel" aria-hidden="true">
+
+    <div class="modal-dialog modal-xl modal-dialog-scrollable">
+        <div class="modal-content">
+
+            <div class="modal-header bg-primary text-white">
+                <h5 class="modal-title" id="addModalLabel">
+                    Search Transaction Category
+                </h5>
+
+                <button type="button"
+                        class="btn-close btn-close-white"
+                        data-bs-dismiss="modal"
+                        aria-label="Close">
+                </button>
+            </div>
+
+            <div class="modal-body">
+
+                <div class="mb-3">
+                    <label class="form-label fw-semibold">
+                        Account Main Heads
+                    </label>
+
+                    <select class="form-control transactionmainheads">
+                    </select>
+                </div>
+
+                <div class="mb-3">
+                    <label class="form-label fw-semibold">
+                        Search Category Name
+                    </label>
+
+                    <input type="text"
+                           id="search_category"
+                           class="form-control"
+                           placeholder="Search category...">
+                </div>
+
+                <div class="table-responsive"
+                     style="max-height: 600px; overflow-y: auto;">
+
+                    <table class="table table-bordered table-striped
+                                  table-hover table-sm"
+                           id="categoryTable">
+
+                        <thead class="table-dark sticky-top">
+                            <tr>
+                                <th>#</th>
+                                <th>Transaction Main Head ID</th>
+                                <th>Group ID</th>
+                                <th>Category Name</th>
+                                <th>Status</th>
+                                <th>Action</th>
+                            </tr>
+                        </thead>
+
+                        <tbody id="categoryTableBody">
+                        </tbody>
+
+                    </table>
+                </div>
+
+            </div>
+
+            <div class="modal-footer">
+                <button type="button"
+                        class="btn btn-secondary"
+                        data-bs-dismiss="modal">
+                    Close
+                </button>
+            </div>
+
+        </div>
+    </div>
+</div>
+
+
+{% endblock %}
+
+{% block extra_js %}
+<script src="https://code.jquery.com/jquery-3.6.4.min.js"></script>
+<script src="{% static 'js/save_csrftoken.js' %}"></script>
+
+<!-- Existing combo files -->
+<script src="{% static 'js/combo_load/transaction_main_heads_combo.js' %}"></script>
+<script src="{% static 'js/combo_load/transaction_method_combo.js' %}"></script>
+<script src="{% static 'js/combo_load/transaction_group_combo.js' %}"></script> 
+{% comment %} <script src="{% static 'js/combo_load/transaction_group_combo_on_main_head.js' %}"></script> {% endcomment %}
+
+<!-- Extra JavaScript File Connection -->
+<script src="{% static 'js/transaction_category/transaction_category.js' %}"></script>
+{% endblock %}

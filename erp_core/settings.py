@@ -39,6 +39,8 @@ INSTALLED_APPS = [
     'django.contrib.messages',
     'django.contrib.staticfiles',
 
+    'page_init',
+    'administrator',
     'core',
     'pharmacy',
     'users',
@@ -47,10 +49,47 @@ INSTALLED_APPS = [
     'store',
     'payment_method',
     'main_heads',
+    'transaction_main_heads',
     'transaction_group',
-    # 'transaction_heads',
+    'transaction_category',    
+    'transaction_head',
+    'transaction_with',
+    'transaction_with_user',
     'corporates',
+    'general_transaction',
+    'bank_bima',
+    'combo_load',
+    'diagnosis',
+    'doctors',
+    'sr',
+    'dcc',
+    'all_transaction_report',
+    'details_statement',
+    'consolidated_report',
+    'hotel',
+    'bed_category',
+    'bed_info',
+    'check_in_details',
+    'employee_personal_details',
+    'employee_training_details',
+    'employee_departments',
+    'employee_designations',
+    'employee_salary_setup',
+    'employee_report',
+    'employee_education_details',
+    'employee_experience_details',
+    'employee_middleware_setup',
+    'employee_salary_sheet',
+    'employee_organization_details',
+    'bed_transfers'
+
 ]
+
+# transaction_category uses the existing transaction__category table via raw SQL.
+# Do not create a separate Django-managed category table.
+MIGRATION_MODULES = {
+    'transaction_category': None,
+}
 
 MIDDLEWARE = [
     'django.middleware.security.SecurityMiddleware',
@@ -88,7 +127,7 @@ WSGI_APPLICATION = 'erp_core.wsgi.application'
 DATABASES = {
     'default': {
         'ENGINE': 'django.db.backends.mysql',
-        'NAME': 'team_solutions_merged',
+        'NAME': 'team_solutions_merged_new10', # 'NAME': 'team_solutions_merged_updated',
         'USER': 'root',         
         'PASSWORD': '',           
         'HOST': '127.0.0.1',
